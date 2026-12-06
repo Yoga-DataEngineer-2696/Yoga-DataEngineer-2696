@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="./profile/cards/01-header.svg" width="100%" alt="Yoga — aspiring data engineer" />
+  <img src="./profile/cards/01-header.svg" width="100%" alt="YOGARAJ T — aspiring data engineer" />
 </p>
 
 <p align="center">
