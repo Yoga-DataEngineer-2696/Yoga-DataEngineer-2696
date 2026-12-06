@@ -1,3 +1,4 @@
+
 <p align="center">
   <img src="./profile/cards/01-header.svg" width="100%" alt="Yoga — aspiring data engineer" />
 </p>
@@ -6,11 +7,83 @@
   <img src="https://komarev.com/ghpvc/?username=yogatech-dataengineer&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
 </p>
 
+<!-- ABOUT ME -->
+<h2 align="center">👋 ABOUT ME</h2>
 
 <p align="center">
-  <img src="./profile/cards/02-about.svg" width="100%" alt="About me" />
+  <b>Aspiring Data Engineer | Python | SQL | ETL/ELT | Data Pipelines</b>
 </p>
 
+<p align="center">
+  I'm Yogaraj, an aspiring Data Engineer from Tamil Nadu, India,
+  transitioning from a Civil Engineering background into Data Engineering.
+</p>
+
+<p align="center">
+  My focus is on understanding how raw data is extracted, cleaned,
+  transformed, stored, and converted into meaningful information.
+  I enjoy building practical data solutions and solving problems
+  through programming and database technologies.
+</p>
+
+<h3 align="center">🛠️ TECHNICAL SKILLS</h3>
+
+<p align="center">
+  <b>Programming:</b> Python, SQL
+  <br/>
+  <b>Databases:</b> MySQL, PostgreSQL
+  <br/>
+  <b>Data Engineering:</b> ETL/ELT, Data Cleaning, Data Transformation,
+  Data Validation, Data Pipelines
+  <br/>
+  <b>Data Modelling:</b> Star Schema, Fact & Dimension Tables,
+  Data Warehousing
+  <br/>
+  <b>Orchestration:</b> Apache Airflow
+  <br/>
+  <b>Big Data:</b> Apache Spark, PySpark
+  <br/>
+  <b>Cloud:</b> Microsoft Azure, Azure Data Factory,
+  Azure Databricks, Azure Blob Storage
+  <br/>
+  <b>Tools:</b> Git, GitHub, Linux, Power BI, Microsoft Excel
+</p>
+
+<h3 align="center">🚀 WHAT I BUILD</h3>
+
+<p align="center">
+  • Python-based ETL workflows and data processing solutions
+  <br/>
+  • Relational database solutions using MySQL and PostgreSQL
+  <br/>
+  • Dimensional data models and data warehouse structures
+  <br/>
+  • Automated workflows using Apache Airflow
+  <br/>
+  • Data transformation and analytics dashboards
+</p>
+
+<h3 align="center">📚 CURRENT LEARNING</h3>
+
+<p align="center">
+  Pursuing the IBM Data Engineering Professional Certificate learning path
+  on Coursera and strengthening my technical foundation through
+  hands-on practice and practical projects.
+</p>
+
+<h3 align="center">🎯 MY GOAL</h3>
+
+<p align="center">
+  To become a skilled Data Engineer capable of designing,
+  developing, and maintaining reliable data pipelines
+  and scalable data solutions.
+</p>
+
+<p align="center">
+  <b>Learn Continuously • Build Practically • Grow Consistently</b>
+</p>
+
+<!-- END ABOUT ME -->
 
 <p align="center">
   <img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack" />
