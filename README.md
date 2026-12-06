@@ -6,9 +6,11 @@
   <img src="https://komarev.com/ghpvc/?username=yogatech-dataengineer&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
 </p>
 
+
 <p align="center">
-  <img src="./profile/cards/02-about.svg" width="100%" alt="About me, written as a chat" />
+  <img src="./profile/cards/02-about.svg" width="100%" alt="About me" />
 </p>
+
 
 <p align="center">
   <img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack" />
