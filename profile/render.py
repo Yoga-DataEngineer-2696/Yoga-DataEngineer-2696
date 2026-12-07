@@ -18,7 +18,7 @@ from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 
-USER = "yogatech-dataengineer"
+USER = "Yoga-DataEngineer-2696"
 NAME = "Yoga"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cards"
