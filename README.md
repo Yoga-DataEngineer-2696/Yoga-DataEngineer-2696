@@ -2,6 +2,23 @@
 <p align="center">
   <img src="./profile/cards/01-header.svg" width="100%" alt="YOGARAJ T — aspiring data engineer" />
 </p>
+<!-- PAC-MAN CONTRIBUTION GAME: add this block where you want the game to appear. -->
+## 🎮 Contribution Arcade
+
+<p align="center">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph-dark.svg">
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph.svg">
+    <img
+      alt="Animated Pac-Man GitHub contribution graph"
+      src="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph.svg"
+      width="100%">
+  </picture>
+</p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=yogatech-dataengineer&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
