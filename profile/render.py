@@ -223,19 +223,45 @@ def load_achievements():
         return [("pull-shark", 2), ("yolo", 1), ("quickdraw", 1), ("pair-extraordinaire", 1)], True
 
 
+
 def load_avatar():
-    """Use the user's committed local portrait instead of a remote avatar."""
-    portrait_path = ROOT / "portrait.png"
-    if not portrait_path.exists():
-        raise FileNotFoundError("Expected profile/portrait.png")
-    im = Image.open(portrait_path).convert("RGB")
-    im = ImageOps.fit(im, (440, 440), centering=(0.5, 0.40), method=Image.LANCZOS)
+    """Embed the animated local portrait GIF, using its first frame for pixel tiles."""
+    gif_path = ROOT / "portrait.gif"
+    png_path = ROOT / "portrait.png"
+
+    if gif_path.exists():
+        raw = gif_path.read_bytes()
+        with Image.open(io.BytesIO(raw)) as gif:
+            gif.seek(0)
+            im = gif.convert("RGB")
+
+        src = "data:image/gif;base64," + base64.b64encode(raw).decode()
+        print("  avatar: animated local portrait GIF")
+        is_live = True
+
+    elif png_path.exists():
+        im = Image.open(png_path).convert("RGB")
+        b = io.BytesIO()
+        im.save(b, "JPEG", quality=90, optimize=True)
+        src = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+        print("  avatar: static PNG fallback")
+        is_live = True
+
+    else:
+        raise FileNotFoundError(
+            "Expected profile/portrait.gif or profile/portrait.png"
+        )
+
+    im = ImageOps.fit(
+        im, (440, 440),
+        centering=(0.5, 0.40),
+        method=Image.LANCZOS
+    )
     im = ImageEnhance.Brightness(im).enhance(1.06)
     im = ImageEnhance.Contrast(im).enhance(1.08)
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=90, optimize=True)
-    print("  avatar: committed local portrait")
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), im, True
+
+    return src, im, is_live
+
 
 
 def streaks(days):
