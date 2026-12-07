@@ -1,6 +1,6 @@
 # How to install this profile design
 
-1. Create a repo named exactly **`yogatech-dataengineer`** (same as your username), public.
+1. Create a repo named exactly **`Yoga-DataEngineer-2696`** (same as your username), public.
 2. Upload the contents of this folder into it (README.md, `profile/`, `.github/`). Keep the folder structure.
 3. In `README.md`, replace the placeholder links (`YOUR_EMAIL@gmail.com`, `YOUR_LINKEDIN`, `YOUR_LEETCODE`, `YOUR_GFG`, `YOUR_HACKERRANK`, `YOUR_DOCKERHUB`) with your real URLs. Also fix the `?q=` repo search links if you renamed your projects.
 4. In `profile/render.py`, adjust anything you want personalised:
