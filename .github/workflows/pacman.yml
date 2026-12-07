@@ -29,3 +29,6 @@ jobs:
         with:
           target_branch: pacman-output
           build_dir: dist
+        with:
+          target_branch: pacman-output
+          build_dir: dist
