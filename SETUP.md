@@ -13,8 +13,7 @@
 5. Go to **Actions** in the repo, enable workflows, and run **Render profile cards** manually once. It will commit animated cards with your real stats (the `GITHUB_TOKEN` is provided automatically).
 6. Run **Contribution snake** once too — it creates the `output` branch with the snake animation. You can then embed it in your README with:
    ```html
-   <img src="https://raw.githubusercontent.com/yogatech-dataengineer/yogatech-dataengineer/output/github-contribution-grid-snake-dark.svg" />
-   ```
+   <img src="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/github-contribution-grid-snake-dark.svg" />
 7. Both workflows then refresh automatically on a schedule — you never touch it again.
 
 ## Local preview
