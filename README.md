@@ -9,13 +9,13 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph-dark.svg">
+      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/pacman-output/pacman-contribution-graph-dark.svg">
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph.svg">
+      srcset="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/pacman-output/pacman-contribution-graph.svg">
     <img
       alt="Animated Pac-Man GitHub contribution graph"
-      src="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/output/pacman-contribution-graph.svg"
+      src="https://raw.githubusercontent.com/Yoga-DataEngineer-2696/Yoga-DataEngineer-2696/pacman-output/pacman-contribution-graph.svg"
       width="100%">
   </picture>
 </p>
