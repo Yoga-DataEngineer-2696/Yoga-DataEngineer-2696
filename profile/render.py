@@ -16,7 +16,7 @@ from pathlib import Path
 
 from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 
 USER = "yogatech-dataengineer"
 NAME = "Yoga"
@@ -224,21 +224,18 @@ def load_achievements():
 
 
 def load_avatar():
-    try:
-        req = urllib.request.Request(f"https://avatars.githubusercontent.com/{USER}?size=520", headers={"User-Agent": "profile-render"})
-        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=15).read())).convert("RGB")
-        print("  avatar: live")
-        live = True
-    except Exception as e:
-        im = Image.open(ROOT / "portrait_fallback.png").convert("RGB")
-        im = im.resize((im.width * 4, im.width * 4), Image.LANCZOS).filter(ImageFilter.SMOOTH_MORE)
-        print(f"  avatar: fallback ({type(e).__name__})")
-        live = False
-    s = min(im.size)
-    im = ImageOps.fit(im, (s, s)).resize((440, 440), Image.LANCZOS)
+    """Use the user's committed local portrait instead of a remote avatar."""
+    portrait_path = ROOT / "portrait.png"
+    if not portrait_path.exists():
+        raise FileNotFoundError("Expected profile/portrait.png")
+    im = Image.open(portrait_path).convert("RGB")
+    im = ImageOps.fit(im, (440, 440), centering=(0.5, 0.40), method=Image.LANCZOS)
+    im = ImageEnhance.Brightness(im).enhance(1.06)
+    im = ImageEnhance.Contrast(im).enhance(1.08)
     b = io.BytesIO()
-    im.save(b, "JPEG", quality=86, optimize=True)
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), im, live
+    im.save(b, "JPEG", quality=90, optimize=True)
+    print("  avatar: committed local portrait")
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), im, True
 
 
 def streaks(days):
@@ -301,7 +298,7 @@ def header(st):
         lvl = 0 if v == 0 else min(5, 1 + int(v / mx * 4.999))
         halo += (f'<g transform="rotate({a:.2f} {cx} {cy})"><rect class="bar" x="{cx + R + 20}" y="{cy - 4}" width="{8 + 30 * v / mx:.1f}" height="8" rx="3" '
                  f'fill="{HEAT[lvl] if lvl else "#2A2D32"}" style="animation-delay:{.6 + k * .02:.2f}s"/></g>')
-    orbit_icons = ["python", "postgresql", "mysql", "linux", "git", "docker", "apachekafka", "duckdb"]
+    orbit_icons = ["python", "postgresql", "mysql", "apachekafka", "apacheflink", "duckdb", "linux", "docker"]
     RO = R + 82
     orb = ""
     for k, slug in enumerate(orbit_icons):
@@ -440,9 +437,9 @@ def about(avatar_src):
 
 # ─────────── 03 · TECH STACK on spinning 3D rings ───────────
 RINGS = [
-    ("LANGUAGES & SCRIPTING", ["python", "mysql", "linux", "git", "html5", "css"], 1),
-    ("DATABASES & DATA", ["postgresql", "mysql", "duckdb", "mongodb", "apacheflink", "apachekafka"], -1),
-    ("TOOLS · DEVOPS · LEARNING", ["docker", "kubernetes", "githubactions", "fastapi", "javascript", "googlegemini", "langchain", "vite"], 1),
+    ("PROGRAMMING & DATABASES", ["python", "mysql", "postgresql", "duckdb"], 1),
+    ("DATA PIPELINES & BIG DATA", ["apachekafka", "apacheflink", "apachekafka", "apacheflink"], -1),
+    ("ENGINEERING TOOLS", ["docker", "linux", "git", "githubactions", "duckdb"], 1),
 ]
 
 
@@ -833,9 +830,11 @@ def achievements(achs, sample):
 # ─────────── 10 · COMPETITIVE PROGRAMMING (coloured cards) ───────────
 def coding():
     W, H = 1280, 300
-    P = [("python", "Python", "Daily", "practice & projects", .8, "#3572A5"), ("mysql", "SQL & Databases", "MySQL · PostgreSQL", "queries & modelling", .7, "#FFD45C"),
-         ("linux", "Linux", "Ubuntu", "CLI & shell workflows", .75, "#8FD694"), ("git", "Git & GitHub", "Version control", "commits, branches, PRs", .85, "#FF8A3D")]
-    body = card(W, H, "My Learning Roadmap", "PYTHON · SQL · LINUX · ETL")
+    P = [("python", "Python & SQL", "Core foundation", "ETL scripts and queries", .88, "#3572A5"),
+         ("postgresql", "Databases", "MySQL · PostgreSQL", "Relational data modelling", .84, "#336791"),
+         ("apacheflink", "Big Data", "Spark concepts", "Distributed processing", .55, "#E6526F"),
+         ("apachekafka", "Data Pipelines", "Streaming concepts", "Pipeline architecture", .48, "#231F20")]
+    body = card(W, H, "Data Engineering Roadmap", "PYTHON · SQL · DATABASES · PIPELINES")
     w = (W - 64 - 3 * 16) / 4
     for k, (slug, name, num, lab, fr, col) in enumerate(P):
         x = 32 + k * (w + 16)
@@ -858,10 +857,10 @@ def coding():
 
 # ─────────── 11 · PINNED-STYLE REPO CARDS (coloured) ───────────
 REPOS = [
-    ("GDP-ETL-Project", "ETL pipeline that scrapes country GDP data, transforms it and loads it to CSV and SQLite — with retries, logging and pytest tests.", "Python", "#3572A5", ["python", "linux", "git"], "#3572A5"),
+    ("GDP-ETL-Project", "ETL pipeline that scrapes country GDP data, transforms it and loads it to CSV and SQLite — with retries, logging and pytest tests.", "Python", "#3572A5", ["python", "postgresql", "git"], "#3572A5"),
     ("customer-support-ticket-analytics", "Analyse support tickets and resolution performance using Python, SQL and a relational database.", "Python", "#8FD694", ["python", "postgresql", "mysql"], "#8FD694"),
-    ("construction-material-price-tracker", "Collect, clean and analyse construction material price data with Python, MySQL, Linux and ETL concepts.", "Python", "#FFD45C", ["python", "mysql", "docker"], "#FFD45C"),
-    ("mysql-jupyter-troubleshooting", "Practical troubleshooting and learning repo — Jupyter Notebook and MySQL setup, connectivity, SQL execution and common errors.", "Jupyter Notebook", "#FF8A3D", ["mysql", "linux", "git"], "#FF8A3D"),
+    ("construction-material-price-tracker", "Collect, clean and analyse construction material price data with Python, MySQL, Linux and ETL concepts.", "Python", "#FFD45C", ["python", "mysql", "linux"], "#FFD45C"),
+    ("mysql-jupyter-troubleshooting", "Practical troubleshooting and learning repo — Jupyter Notebook and MySQL setup, connectivity, SQL execution and common errors.", "Jupyter Notebook", "#FF8A3D", ["mysql", "postgresql", "linux"], "#FF8A3D"),
 ]
 
 
@@ -900,8 +899,7 @@ def repos():
 
 
 # ─────────── 12 · CONNECT buttons + footer ───────────
-LINKS = [("gmail", "Email"), ("linkedin", "LinkedIn"), ("github", "GitHub"), ("leetcode", "LeetCode"),
-         ("geeksforgeeks", "GFG"), ("hackerrank", "HackerRank"), ("docker", "Docker Hub")]
+LINKS = [("gmail", "Email"), ("linkedin", "LinkedIn"), ("github", "GitHub")]
 
 
 def connect():
