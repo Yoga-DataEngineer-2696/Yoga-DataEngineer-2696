@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=yogatech-dataengineer&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=Yoga-DataEngineer-2696&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
 </p>
 
 <!-- ABOUT ME -->
@@ -136,16 +136,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yogatech-dataengineer?tab=repositories&q=gdp"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="GDP ETL project" /></a>
-  <a href="https://github.com/yogatech-dataengineer?tab=repositories&q=support"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Support ticket analytics" /></a>
-  <a href="https://github.com/yogatech-dataengineer?tab=repositories&q=construction"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Construction price tracker" /></a>
-  <a href="https://github.com/yogatech-dataengineer?tab=repositories&q=mysql"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="MySQL troubleshooting notes" /></a>
+  <a href="https://github.com/Yoga-DataEngineer-2696?tab=repositories&q=gdp"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="GDP ETL project" /></a>
+  <a href="https://github.com/Yoga-DataEngineer-2696?tab=repositories&q=support"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Support ticket analytics" /></a>
+  <a href="https://github.com/Yoga-DataEngineer-2696?tab=repositories&q=construction"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Construction price tracker" /></a>
+  <a href="https://github.com/Yoga-DataEngineer-2696?tab=repositories&q=mysql"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="MySQL troubleshooting notes" /></a>
 </p>
 
 <p align="center">
   <a href="mailto:YOUR_EMAIL@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="13.4%" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/YOUR_LINKEDIN"><img src="./profile/cards/12-link-2-linkedin.svg" width="13.4%" alt="LinkedIn" /></a>
-  <a href="https://github.com/yogatech-dataengineer"><img src="./profile/cards/12-link-3-github.svg" width="13.4%" alt="GitHub" /></a>
+  <a href="https://github.com/Yoga-DataEngineer-2696"><img src="./profile/cards/12-link-3-github.svg" width="13.4%" alt="GitHub" /></a>
   <a href="https://leetcode.com/YOUR_LEETCODE"><img src="./profile/cards/12-link-4-leetcode.svg" width="13.4%" alt="LeetCode" /></a>
   <a href="https://www.geeksforgeeks.org/user/YOUR_GFG"><img src="./profile/cards/12-link-5-gfg.svg" width="13.4%" alt="GeeksforGeeks" /></a>
   <a href="https://www.hackerrank.com/YOUR_HACKERRANK"><img src="./profile/cards/12-link-6-hackerrank.svg" width="13.4%" alt="HackerRank" /></a>
