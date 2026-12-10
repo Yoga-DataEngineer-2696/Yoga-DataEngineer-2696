@@ -143,10 +143,11 @@
 </p>
 
 <p align="center">
+<p align="center">
   <a href="mailto:yogacivil1012@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="13.4%" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/https://www.linkedin.com/in/yogistark333/"><img src="./profile/cards/12-link-2-linkedin.svg" width="13.4%" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/yogistark333/"><img src="./profile/cards/12-link-2-linkedin.svg" width="13.4%" alt="LinkedIn" /></a>
   <a href="https://github.com/Yoga-DataEngineer-2696"><img src="./profile/cards/12-link-3-github.svg" width="13.4%" alt="GitHub" /></a>
-  <a href="https://leetcode.com/https://leetcode.com/u/YOGARAJTHAVASIYAPPAN"><img src="./profile/cards/12-link-4-leetcode.svg" width="13.4%" alt="LeetCode" /></a>
+  <a href="https://leetcode.com/u/YOGARAJTHAVASIYAPPAN"><img src="./profile/cards/12-link-4-leetcode.svg" width="13.4%" alt="LeetCode" /></a>
   <a href="https://www.geeksforgeeks.org/user/YOUR_GFG"><img src="./profile/cards/12-link-5-gfg.svg" width="13.4%" alt="GeeksforGeeks" /></a>
   <a href="https://www.hackerrank.com/YOUR_HACKERRANK"><img src="./profile/cards/12-link-6-hackerrank.svg" width="13.4%" alt="HackerRank" /></a>
   <a href="https://hub.docker.com/u/YOUR_DOCKERHUB"><img src="./profile/cards/12-link-7-docker-hub.svg" width="13.4%" alt="Docker Hub" /></a>
