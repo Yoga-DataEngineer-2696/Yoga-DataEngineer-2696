@@ -376,7 +376,7 @@ def header(st):
         f'<text x="{x0 - 3}" y="244" class="b rise" font-weight="800" font-size="48" letter-spacing="-1.5" fill="{TEXT}">- DATA ENGINEER</text>'
         + typing
     )
-    chips = [("pin", "India"), ("bolt", "Core: Python · SQL · Linux · ETL"), ("cap", "Practising with real data projects")]
+    chips = [("pin", "Bhavani,Erode,Tamilnadu"), ("bolt", "Core: Python · SQL · Linux · ETL"), ("cap", "Practising with real data projects")]
     y = 350
     for k, (ic, t) in enumerate(chips):
         if ic == "pin":
