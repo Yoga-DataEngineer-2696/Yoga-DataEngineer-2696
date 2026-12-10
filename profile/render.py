@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Yoga — GitHub profile README cards (v4).
+YOGARAJ T - DATA ENGINEER — GitHub profile README cards (v4).
 
 Every card is a standalone animated SVG (CSS keyframes + SMIL, fonts embedded
 as subset WOFF data URIs) so it plays inside GitHub's <img> sandbox.
@@ -19,7 +19,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 
 USER = "Yoga-DataEngineer-2696"
-NAME = "Yoga"
+NAME = "YOGARAJ T - DATA ENGINEER"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cards"
 FONTS = ROOT / "fonts"
@@ -360,19 +360,24 @@ def header(st):
         wpx = tw("mo", r, 22) + 4
         a0, a1 = k * per, (k + 1) * per
         t_in, t_out = a0 + per * .38, a0 + per * .97
-        typing += (f'<g class="ty{k}"><clipPath id="tc{k}"><rect class="tw{k}" x="{x0}" y="236" width="{wpx:.0f}" height="36"/></clipPath>'
-                   f'<text x="{x0}" y="262" class="m" font-size="22" fill="{BUTTER}" clip-path="url(#tc{k})">{esc(r)}</text>'
-                   f'<rect class="cu{k}" x="{x0}" y="240" width="11" height="27" fill="{TANG}"/></g>')
+        typing += (f'<g class="ty{k}"><clipPath id="tc{k}"><rect class="tw{k}" x="{x0}" y="268" width="{wpx:.0f}" height="36"/></clipPath>'
+                   f'<text x="{x0}" y="294" class="m" font-size="22" fill="{BUTTER}" clip-path="url(#tc{k})">{esc(r)}</text>'
+                   f'<rect class="cu{k}" x="{x0}" y="272" width="11" height="27" fill="{TANG}"/></g>')
         steps_w = "".join(f"{a0 + (t_in - a0) * j / len(r):.2f}%{{width:{tw('mo', r[:j], 22):.0f}px}}" for j in range(len(r) + 1))
         steps_x = "".join(f"{a0 + (t_in - a0) * j / len(r):.2f}%{{transform:translateX({tw('mo', r[:j], 22) + 2:.0f}px)}}" for j in range(len(r) + 1))
         css_type += (f".ty{k}{{opacity:0;animation:ty{k} {TD}s linear infinite}}@keyframes ty{k}{{0%{{opacity:0}}{max(0, a0 - .01):.2f}%{{opacity:0}}{a0:.2f}%,{a1 - .01:.2f}%{{opacity:1}}{a1:.2f}%,100%{{opacity:0}}}}"
                      f".tw{k}{{animation:tw{k} {TD}s steps(1) infinite}}@keyframes tw{k}{{0%{{width:0}}{steps_w}{t_out:.2f}%{{width:0}}}}"
                      f".cu{k}{{animation:cu{k} {TD}s steps(1) infinite}}@keyframes cu{k}{{0%{{transform:translateX(0)}}{steps_x}{t_out:.2f}%{{transform:translateX(0)}}}}")
-    right = (f'<text x="{x0}" y="132" class="m rise" font-size="15" fill="{MUTE}">~/github <tspan fill="{SAGE}">$</tspan> whoami</text>'
-             f'<text x="{x0 - 3}" y="212" class="b rise" font-weight="800" font-size="70" letter-spacing="-2.5" fill="{TEXT}" style="animation-delay:.15s">{NAME}</text>'
-             + typing)
+
+    # Two-line name keeps the complete display name readable without clipping.
+    right = (
+        f'<text x="{x0}" y="132" class="m rise" font-size="15" fill="{MUTE}">~/github <tspan fill="{SAGE}">$</tspan> whoami</text>'
+        f'<text x="{x0 - 3}" y="190" class="b rise" font-weight="800" font-size="58" letter-spacing="-1.5" fill="{TEXT}" style="animation-delay:.15s">YOGARAJ T</text>'
+        f'<text x="{x0 - 3}" y="244" class="b rise" font-weight="800" font-size="48" letter-spacing="-1.5" fill="{TEXT}">- DATA ENGINEER</text>'
+        + typing
+    )
     chips = [("pin", "India"), ("bolt", "Core: Python · SQL · Linux · ETL"), ("cap", "Practising with real data projects")]
-    y = 322
+    y = 350
     for k, (ic, t) in enumerate(chips):
         if ic == "pin":
             g = f'<path d="M{x0 + 9} {y - 15}a6 6 0 0 1 6 6c0 5-6 11-6 11s-6-6-6-11a6 6 0 0 1 6-6z" stroke="{TANG}" stroke-width="1.8"/><circle cx="{x0 + 9}" cy="{y - 9}" r="2" fill="{TANG}"/>'
@@ -382,12 +387,19 @@ def header(st):
             g = f'<path d="M{x0 + 11} {y - 16}l-7 9h5l-2 8l7 -10h-5z" fill="{SAGE}"/>'
         right += f'<g class="rise" style="animation-delay:{.4 + k * .08:.2f}s">{g}<text x="{x0 + 30}" y="{y}" class="b" font-weight="500" font-size="17" fill="{MUTE}">{esc(t)}</text></g>'
         y += 34
-    right += f'<rect x="{x0}" y="420" width="{W - 60 - x0}" height="1" fill="{LINE}"/>'
+
+    right += f'<rect x="{x0}" y="448" width="{W - 60 - x0}" height="1" fill="{LINE}"/>'
+    # Hide zero-value metrics and distribute the remaining values without overlap.
+    metrics = [(st["followers"], "followers"), (st["stars"], "stars"),
+               (st["repos"], "repositories"), (st["total"], "contributions / yr")]
+    metrics = [(v, lab) for v, lab in metrics if v > 0]
     x = x0
-    for k, (v, lab) in enumerate([(st["followers"], "followers"), (st["stars"], "stars"), (st["repos"], "repositories"), (st["total"], "contributions / yr")]):
-        right += (f'<g class="rise" style="animation-delay:{.7 + k * .08:.2f}s"><text x="{x}" y="472" class="b" font-weight="800" font-size="34" letter-spacing="-1" fill="{TEXT}">{v:,}</text>'
-                  f'<text x="{x}" y="496" class="m" font-size="12" fill="{DIM}">{lab}</text></g>')
-        x += max(tw("b8", f"{v:,}", 34, -1), tw("mo", lab, 12)) + 44
+    for k, (v, lab) in enumerate(metrics):
+        right += (f'<g class="rise" style="animation-delay:{.7 + k * .08:.2f}s"><text x="{x:.1f}" y="490" class="b" font-weight="800" font-size="34" letter-spacing="-1" fill="{TEXT}">{v:,}</text>'
+                  f'<text x="{x:.1f}" y="514" class="m" font-size="12" fill="{DIM}">{lab}</text></g>')
+        x += max(tw("b8", f"{v:,}", 34, -1), tw("mo", lab, 12)) + 30
+    if not metrics:
+        right += f'<text x="{x0}" y="490" class="m" font-size="13" fill="{DIM}">No public statistics available yet</text>'
     css = (css_type +
            ".bar{transform-box:fill-box;transform-origin:left center;animation:bar 1s cubic-bezier(.34,1.56,.64,1) both}@keyframes bar{from{transform:scaleX(0)}}"
            f".px{{opacity:0;transform-box:fill-box;transform-origin:center;animation:px {D}s cubic-bezier(.2,.8,.2,1) infinite}}"
@@ -409,7 +421,7 @@ def about(avatar_src):
     W, H = 1280, 600
     msgs = [
         ("in", "Hey! Quick intro?"),
-        ("out", "Hi, I’m Yoga — an aspiring Data Engineer."),
+        ("out", "Hi, I’m YOGARAJ T - DATA ENGINEER — an aspiring Data Engineer."),
         ("in", "What do you build?"),
         ("out", "Reliable data foundations: Python scripts, SQL models and ETL pipelines."),
         ("in", "Tools of the trade?"),
@@ -422,7 +434,7 @@ def about(avatar_src):
     body += (f'<path d="M1 77V19A18 18 0 0 1 19 1H{W - 19}A18 18 0 0 1 {W - 1} 19V77Z" fill="{BG2}"/><rect x="0" y="77" width="{W}" height="1" fill="{LINE}"/>'
              f'<clipPath id="av"><circle cx="58" cy="39" r="22"/></clipPath><image href="{avatar_src}" xlink:href="{avatar_src}" x="36" y="17" width="44" height="44" clip-path="url(#av)"/>'
              f'<circle cx="76" cy="56" r="6" fill="{SAGE}" stroke="{BG2}" stroke-width="3"/>'
-             f'<text x="96" y="36" class="b" font-weight="700" font-size="18" fill="{TEXT}">Yoga</text>'
+             f'<text x="96" y="36" class="b" font-weight="700" font-size="18" fill="{TEXT}">YOGARAJ T - DATA ENGINEER</text>'
              f'<text x="96" y="57" class="m" font-size="12" fill="{SAGE}">online · usually replies in a commit</text>'
              f'<text x="{W - 32}" y="45" text-anchor="end" class="m" font-size="12" fill="{DIM}">ABOUT ME</text>')
     css = ""
@@ -535,19 +547,28 @@ def stats_card(st):
     W, H = 630, 380
     score = min(100, st["commits"] / 10 + st["stars"] * 1.5 + st["prs"] * 2 + st["followers"] * .4 + st["contributed"] * 2)
     grade = "S" if score >= 95 else "A+" if score >= 80 else "A" if score >= 65 else "A-" if score >= 50 else "B+" if score >= 35 else "B"
-    rows = [("Stars", st["stars"], BUTTER), ("Commits", st["commits"], TANG), ("PRs", st["prs"], SAGE),
-            ("Issues", st["issues"], BLUSH), ("Contrib.", st["contributed"], "#C9B8FF")]
-    body = card(W, H, f"{NAME}’s GitHub Stats")
-    mxl = max(math.log10(v + 1) for _, v, _ in rows) or 1
+    rows = [("Stars", st["stars"], BUTTER), ("Commits", st["commits"], TANG),
+            ("PRs", st["prs"], SAGE), ("Issues", st["issues"], BLUSH),
+            ("Contrib.", st["contributed"], "#C9B8FF")]
+    rows = [row for row in rows if row[1] > 0]
+    body = card(W, H, "GitHub Stats")
     base = 312
-    floor = poly([(34, base + 4), (34 + 5 * 66, base + 4 + 5 * 66 * 0), (34 + 5 * 66 + 40, base - 16), (74, base - 16)])
-    body += f'<path d="{floor}" fill="{BG2}"/>'
-    for k, (lab, v, col) in enumerate(rows):
-        x = 44 + k * 66
-        h = 26 + 150 * math.log10(v + 1) / mxl
-        body += (f'<g class="bar3" style="animation-delay:{.25 + k * .1:.2f}s">{iso_bar(x, base, 30, 22, h, col)}</g>'
-                 f'<text x="{x + 26}" y="{base - h - 20:.0f}" text-anchor="middle" class="b pop" font-weight="800" font-size="17" fill="{TEXT}" style="animation-delay:{.9 + k * .1:.2f}s">{v:,}</text>'
-                 f'<text x="{x + 26}" y="{base + 40}" text-anchor="middle" class="m" font-size="11" fill="{MUTE}">{lab}</text>')
+    chart_left, chart_width = 36, 390
+    if rows:
+        mxl = max(math.log10(v + 1) for _, v, _ in rows) or 1
+        slot = chart_width / len(rows)
+        floor = poly([(chart_left, base + 4), (chart_left + chart_width, base + 4),
+                      (chart_left + chart_width + 28, base - 16), (chart_left + 28, base - 16)])
+        body += f'<path d="{floor}" fill="{BG2}"/>'
+        for k, (lab, v, col) in enumerate(rows):
+            x = chart_left + slot * k + (slot - 30) / 2
+            h = 26 + 150 * math.log10(v + 1) / mxl
+            cx_bar = x + 15
+            body += (f'<g class="bar3" style="animation-delay:{.25 + k * .1:.2f}s">{iso_bar(x, base, 30, 22, h, col)}</g>'
+                     f'<text x="{cx_bar + 11}" y="{base - h - 20:.0f}" text-anchor="middle" class="b pop" font-weight="800" font-size="17" fill="{TEXT}" style="animation-delay:{.9 + k * .1:.2f}s">{v:,}</text>'
+                     f'<text x="{cx_bar + 11}" y="{base + 40}" text-anchor="middle" class="m" font-size="11" fill="{MUTE}">{lab}</text>')
+    else:
+        body += f'<text x="230" y="210" text-anchor="middle" class="m" font-size="14" fill="{MUTE}">No non-zero public statistics yet</text>'
     # spinning 3D rank coin
     gx, gy, r = 500, 196, 66
     coin = (f'<ellipse cx="{gx}" cy="{gy + 92}" rx="58" ry="10" fill="#000" opacity=".45" class="shadow"/>'
@@ -566,7 +587,7 @@ def stats_card(st):
 
 def langs_card(st):
     W, H = 630, 380
-    langs = st["langs"][:7]
+    langs = [(n, v, col) for n, v, col in st["langs"] if v > 0][:7]
     tot = sum(l[1] for l in langs) or 1
     body = card(W, H, "Most Used Languages")
     cx, cy, rx, ry, th = 180, 220, 140, 70, 26
@@ -591,10 +612,13 @@ def langs_card(st):
         segs_side += f'<g class="seg {lift}" style="animation-delay:{.2 + k * .12:.2f}s">{wall}</g>'
         segs_top += f'<g class="seg {lift}" style="animation-delay:{.2 + k * .12:.2f}s"><path d="{top}" fill="{col}" stroke="{BG}" stroke-width="1.5"/></g>'
         a = a1
+    lang_label = f"{len(langs)} langs" if langs else "No data"
     body += (f'<ellipse cx="{cx}" cy="{cy + th + 16}" rx="{rx + 6}" ry="{ry * .5}" fill="#000" opacity=".4"/>'
              f'<g>{segs_side}{segs_top}</g>'
              f'<ellipse cx="{cx}" cy="{cy}" rx="{rx * k_in - 1:.0f}" ry="{ry * k_in - 1:.0f}" fill="{BG}"/>'
-             f'<text x="{cx}" y="{cy + 7}" text-anchor="middle" class="b pop" font-weight="800" font-size="20" fill="{TEXT}" style="animation-delay:1s">{len(st["langs"])} langs</text>')
+             f'<text x="{cx}" y="{cy + 7}" text-anchor="middle" class="b pop" font-weight="800" font-size="20" fill="{TEXT}" style="animation-delay:1s">{lang_label}</text>')
+    if not langs:
+        body += f'<text x="372" y="180" class="m" font-size="14" fill="{MUTE}">No language data available yet</text>'
     for k, (n, v, col) in enumerate(langs):
         ly = 110 + k * 36
         body += (f'<g class="rise" style="animation-delay:{.5 + k * .07:.2f}s"><rect x="372" y="{ly - 13}" width="14" height="14" rx="4" fill="{col}"/>'
@@ -771,9 +795,14 @@ def trophies(st):
          ("Pull Requests", st["prs"], [200, 100, 50, 20, 10, 1]), ("Repositories", st["repos"], [80, 50, 30, 20, 10, 1]),
          ("Followers", st["followers"], [500, 200, 100, 50, 20, 1]), ("Issues", st["issues"], [100, 50, 30, 20, 10, 1]),
          ("Experience", st["years"], [6, 5, 4, 3, 2, 1])]
+    T = [item for item in T if item[1] > 0]
     ranks = ["SSS", "SS", "S", "AAA", "AA", "A"]
     metal = {"S": ("#FFE58A", "#D9A520", "#8A5A00"), "A": ("#FFFFFF", "#C9C4BC", "#6E6962"), "B": ("#FFC9A3", "#C9774A", "#6E3A1C")}
-    body = card(W, H, "Trophy Cabinet", "AUTO-RANKED DAILY · 3D")
+    body = card(W, H, "Trophy Cabinet", "NON-ZERO METRICS · 3D")
+    if not T:
+        body += f'<text x="{W / 2}" y="190" text-anchor="middle" class="m" font-size="14" fill="{MUTE}">No non-zero achievements to display yet</text>'
+        doc("08-trophies.svg", W, H, body, "", fonts=("b7", "b8", "mo"))
+        return
     w = (W - 64) / len(T)
     defs = "<defs>"
     for k, (name, v, th) in enumerate(T):
@@ -801,7 +830,7 @@ def trophies(st):
                f'<rect x="{cx - 40:.0f}" y="306" width="80" height="4" rx="2" fill="{LINE}"/>'
                f'<rect x="{cx - 40:.0f}" y="306" width="{max(4, 80 * min(1, v / th[0])):.0f}" height="4" rx="2" fill="{mid}" class="grow" style="animation-delay:{.6 + k * .08:.2f}s"/>')
         body += f'<g class="rise" style="animation-delay:{.15 + k * .08:.2f}s">{cup}</g>'
-    body = body.replace(card(W, H, "Trophy Cabinet", "AUTO-RANKED DAILY · 3D"), card(W, H, "Trophy Cabinet", "AUTO-RANKED DAILY · 3D") + defs + "</defs>", 1)
+    body = body.replace(card(W, H, "Trophy Cabinet", "NON-ZERO METRICS · 3D"), card(W, H, "Trophy Cabinet", "NON-ZERO METRICS · 3D") + defs + "</defs>", 1)
     css = ".float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}"
     doc("08-trophies.svg", W, H, body, css, fonts=("b7", "b8", "mo"))
 
