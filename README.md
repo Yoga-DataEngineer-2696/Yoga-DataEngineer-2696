@@ -143,7 +143,6 @@
 </p>
 
 <p align="center">
-<p align="center">
   <a href="mailto:yogacivil1012@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="13.4%" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/yogistark333/"><img src="./profile/cards/12-link-2-linkedin.svg" width="13.4%" alt="LinkedIn" /></a>
   <a href="https://github.com/Yoga-DataEngineer-2696"><img src="./profile/cards/12-link-3-github.svg" width="13.4%" alt="GitHub" /></a>
